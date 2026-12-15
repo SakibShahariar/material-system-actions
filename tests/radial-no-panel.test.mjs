@@ -23,10 +23,14 @@ test('stylesheet overrides blur providers forced modal background', () => {
 
 test('radial falls back to a solid disc when no blur provider is active', () => {
     const css = read('../stylesheet.css');
-    assert.match(css, /\.bms-popup-blur-target\.sa-layout-radial\.sa-no-blur \{[\s\S]*?background-color: var\(--surface_container_low/);
     const dialog = read('../lib/dialog.js');
-    assert.match(dialog, /add_style_class_name\('sa-no-blur'\)/);
-    assert.match(dialog, /remove_style_class_name\('sa-no-blur'\)/);
+    // A stylesheet background cannot override the wrapper's inline transparent
+    // in St (verified live on Shell 51.2), so the fallback swaps only the
+    // inline background-color token and leaves the circular radius untouched.
+    assert.match(dialog, /transparentRoot[\s\S]*?background-color: \$\{bg\};/);
+    assert.match(dialog, /background-color: transparent;/);
+    assert.doesNotMatch(dialog, /sa-no-blur/);
+    assert.doesNotMatch(css, /sa-no-blur/);
     assert.doesNotMatch(dialog, /toggle_style_class_name/);
 });
 

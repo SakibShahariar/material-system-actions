@@ -24,11 +24,11 @@ Persistent repository-specific record of commit-level CI checks and red-cross in
 
 - Repository: `SakibShahariar/material-system-actions`
 - Default branch: `main`
-- Checkpoint SHA: `e7b4e117db5443edf42d57270a0ead55e0c7fa06`
+- Checkpoint SHA: `a3b2b7019df9c206cf461b253b5b98e82d964ec6`
 - Initialized: 2026-11-02
 - Baseline: latest branch tip queried through combined commit-status endpoint; empty status list recorded as **unavailable**, not green/red. Older history was not retroactively audited during setup.
-- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06` verified green the same day.
-- Next session: review commits after this checkpoint, including the commit that carried the radial solid-fallback fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
+- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06` and `a3b2b7019df9c206cf461b253b5b98e82d964ec6` verified green the same day.
+- Next session: review commits after this checkpoint, including the commit that carried the inline solid-fallback fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
 
 ## Initial baseline
 
@@ -339,3 +339,12 @@ Reviewed the commit after the previous checkpoint. The commit carrying the 108-c
 | Commit SHA | Subject | CI result | Workflow run | Follow-up |
 |---|---|---|---|---|
 | `e7b4e117db5443edf42d57270a0ead55e0c7fa06` | `fix(dbus): declare metadata version so GetStatus reports the release` | green | [49528772042](https://github.com/SakibShahariar/material-system-actions/actions/runs/49528772042) | 227 tests passed; audit checkpoint advanced to this commit. The already-published v0.2.0 zip predates the version field and still reports `unreleased`. |
+
+
+## 2026-12-15 style-class API fix verification
+
+Reviewed the commit after the previous checkpoint. Live Shell 51.2 testing showed `toggle_style_class_name` does not exist on `St.Widget` (popup construction threw a `TypeError`); the corrective commit switches to add/remove style-class APIs, which are used throughout the codebase. This ledger update rides along in the following inline solid-fallback commit.
+
+| Commit SHA | Subject | CI result | Workflow run | Follow-up |
+|---|---|---|---|---|
+| `a3b2b7019df9c206cf461b253b5b98e82d964ec6` | `fix(radial): use add/remove style class API for the no-blur fallback` | green | [49531842279](https://github.com/SakibShahariar/material-system-actions/actions/runs/49531842279) | 228 tests passed; audit checkpoint advanced to this commit. |
