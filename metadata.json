@@ -1,6 +1,7 @@
 {
   "uuid": "material-system-actions@sakib.dev",
   "name": "Material System Actions",
+  "version": "0.2.0",
   "description": "Power/session menu with 15 swappable layouts, Material You themed via Matugen.",
   "shell-version": [
     "45",

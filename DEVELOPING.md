@@ -114,7 +114,7 @@ gdbus call --session \
   --method org.gnome.Shell.Extensions.MaterialSystemActions.GetStatus
 ```
 
-The reply is `(version, effective-layout, preview)`. An unversioned development checkout reports `unreleased`; when the popup is closed, the layout is the configured default.
+The reply is `(version, effective-layout, preview)`, where `version` is the `version` field from `metadata.json` — bump it when tagging a release; the `unreleased` fallback in `extension.js` only applies when the field is missing. When the popup is closed, the layout is the configured default.
 
 Exercise the existing control methods:
 

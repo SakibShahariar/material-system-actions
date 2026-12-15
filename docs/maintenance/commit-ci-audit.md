@@ -24,10 +24,11 @@ Persistent repository-specific record of commit-level CI checks and red-cross in
 
 - Repository: `SakibShahariar/material-system-actions`
 - Default branch: `main`
-- Checkpoint SHA: `63e4023715a5d1eb0207c7aa5a055b6d254fdceb`
+- Checkpoint SHA: `27f822bf94595b9337ca488063587845080aa663`
 - Initialized: 2026-11-02
 - Baseline: latest branch tip queried through combined commit-status endpoint; empty status list recorded as **unavailable**, not green/red. Older history was not retroactively audited during setup.
-- Next session: review commits after this checkpoint, including the ledger and `AGENTS.md` setup commits; investigate any older red/pending commit specifically identified by the owner.
+- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable).
+- Next session: review commits after this checkpoint, including the commit that carried the metadata-version fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
 
 ## Initial baseline
 
@@ -306,3 +307,26 @@ Reviewed the two commits after the previous checkpoint. The initial extraction c
 |---|---|---|---|---|
 | `cdf8cf1c99aed01aeb8db3d2e5fc9525cacf30af` | `refactor(a11y): share confirmation overlay component (#66)` | red | [42204162372](https://github.com/SakibShahariar/material-system-actions/actions/runs/42204162372) | Accessible-name/focus assertions still expected the pre-extraction ownership; new contract test used malformed regex. |
 | `45cfc1ee8b906da968558a413a7c8b6acf4bce05` | `test(a11y): align confirmation contracts with shared component (#66)` | green | [42204334557](https://github.com/SakibShahariar/material-system-actions/actions/runs/42204334557) | 105 tests passed; all syntax, schema, packaging, and archive checks passed. Issue #66 remains Category B for live Orca/keyboard checks. |
+
+
+## 2026-12-15 incremental audit through v0.2.0
+
+Reviewed every commit after the prior covered checkpoint `45cfc1ee8b906da968558a413a7c8b6acf4bce05` through `27f822bf94595b9337ca488063587845080aa663` (the `v0.2.0` tag target): 108 commits checked against their `main` push workflow runs on 2026-12-15. Results: 100 green, 6 red, 0 pending, 2 unavailable. All 6 red runs were inspected at the failed step; the corrective commits after each red chain have green runs. Historical red records remain red and are not rewritten as green. The `v0.2.0` tag push of the same HEAD commit also completed successfully ([49527966991](https://github.com/SakibShahariar/material-system-actions/actions/runs/49527966991)). This ledger update ships in the metadata-version fix commit, which sits after the new checkpoint and belongs to the next incremental review. Remaining runtime limitation: no live GNOME Shell / Orca session was available in this maintenance environment.
+
+| Failed commit SHA | Subject | Failed run / step | Diagnosis | Corrective commit and observed green run |
+|---|---|---|---|---|
+| `69c80b0fa0288d12e495827e8cbd6332e1ebaad7` | `docs: streamline Material System Actions README` | [42516025182](https://github.com/SakibShahariar/material-system-actions/actions/runs/42516025182), Test action preference ordering and visibility with coverage | README rewrite removed the generated layout catalog and other exact contract wording asserted by the documentation tests (run log shows the catalog expectation against the rewritten README). | Iterative corrections `cecaf05…`, `54ea5d4…`, `6da6c2b…`, `c3dae4b…` (also red, below); final corrective `451bcf0c3e2982295b2019bac58b66b3f953b79a`; [42519080656](https://github.com/SakibShahariar/material-system-actions/actions/runs/42519080656) passed. |
+| `cecaf052f6e686aa2c3252a16118c7156c83f72c` | `docs: restore README contract and generated layout catalog` | [42516577873](https://github.com/SakibShahariar/material-system-actions/actions/runs/42516577873), Test action preference ordering and visibility with coverage | Restoration still missed exact D-Bus/developing-guide wording asserted by the same contract tests. | Same corrective chain through `451bcf0c3e2982295b2019bac58b66b3f953b79a`; [42519080656](https://github.com/SakibShahariar/material-system-actions/actions/runs/42519080656) passed. |
+| `54ea5d41089e0c437277ac75004f9faf8a5d7945` | `docs: complete documented D-Bus API contract` | [42518899886](https://github.com/SakibShahariar/material-system-actions/actions/runs/42518899886), Test action preference ordering and visibility with coverage | Documented D-Bus wording still did not match the exact README contract assertions. | Same corrective chain through `451bcf0c3e2982295b2019bac58b66b3f953b79a`; [42519080656](https://github.com/SakibShahariar/material-system-actions/actions/runs/42519080656) passed. |
+| `6da6c2bb1aab8c51e08a7ebf18b39d31efb01dd0` | `docs: match D-Bus preview contract wording` | [42518911096](https://github.com/SakibShahariar/material-system-actions/actions/runs/42518911096), Test action preference ordering and visibility with coverage | Preview contract wording still differed from the exact assertions. | Same corrective chain through `451bcf0c3e2982295b2019bac58b66b3f953b79a`; [42519080656](https://github.com/SakibShahariar/material-system-actions/actions/runs/42519080656) passed. |
+| `c3dae4b354694bfaaa54a538e04e72cd607b8d84` | `docs: align D-Bus method signature with contract test` | [42519004188](https://github.com/SakibShahariar/material-system-actions/actions/runs/42519004188), Test action preference ordering and visibility with coverage | Method-signature wording still missed the exact contract string (run log inspected). | `451bcf0c3e2982295b2019bac58b66b3f953b79a` (`docs: satisfy exact D-Bus README contract`); [42519080656](https://github.com/SakibShahariar/material-system-actions/actions/runs/42519080656) passed. |
+| `e255c3a01be86b07dd02e052e5ee8cab0693172f` | `docs: trim Material System Actions README` | [42556170151](https://github.com/SakibShahariar/material-system-actions/actions/runs/42556170151), Test action preference ordering and visibility with coverage | Trimmed README dropped the exact DEVELOPING-link contract wording (run log shows the rewritten Documentation section against the expectation). | `165227de1dc6a22d6fe06b0222b3e0d683a6f4af` (`docs: retain development guide link contract`); [42556212624](https://github.com/SakibShahariar/material-system-actions/actions/runs/42556212624) passed. |
+
+Unavailable entries carried forward (no CI evidence exposed; not passes or failures):
+
+| Commit SHA | Subject | CI result | Follow-up |
+|---|---|---|---|
+| `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` | `fix(ui): improve preferences and confirmation dialogs` | unavailable | No Actions run or check-run record found for this SHA on 2026-12-15 (run list and commits check-runs API both empty). Its consecutive successor is likewise unavailable; the next commit `78a9c126f049ec8a173524155c52c7df031654dd` has green run [44240043274](https://github.com/SakibShahariar/material-system-actions/actions/runs/44240043274), but that covers only that tip and is not inferred onto these two. Carry forward. |
+| `a05f58c458ba200a632edf144003e2193e13ae93` | `fix(confirmation): use compatible z-order API for overlay` | unavailable | Same as above: no run/check-run record exposed. Carry forward. |
+
+- Audit checkpoint advanced to `27f822bf94595b9337ca488063587845080aa663` after all 108 commits in the range were reviewed: 100 green, 6 red (all with observed green correctives), 0 pending, 2 unavailable carried forward above.

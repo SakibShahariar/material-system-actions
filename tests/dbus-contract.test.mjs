@@ -44,6 +44,12 @@ test('GetStatus returns a read-only version/layout/preview tuple and resolves un
     assert.match(dialog, /this\._styleName = STYLES\[requestedStyleName\] \? requestedStyleName : DEFAULT_STYLE/);
 });
 
+test('shipped metadata declares the version that GetStatus reports', () => {
+    const metadata = JSON.parse(read('../metadata.json'));
+    assert.equal(typeof metadata.version, 'string', 'metadata.json must declare a version string');
+    assert.ok(metadata.version.length > 0, 'metadata.version must be non-empty so release builds do not report unreleased');
+});
+
 test('README documents the same public D-Bus methods and Preview argument', () => {
     const readme = read('../README.md');
     assert.match(readme, /Methods:\*\*\s*`Open`, `Close`, `Toggle`, `Preview\(s style\)`, and read-only `GetStatus\(\) → \(ssb\)`/);
