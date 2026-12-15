@@ -33,13 +33,13 @@ test('README documents the optional Blur my Shell integration', () => {
     assert.match(readme, /inert when Blur my Shell is not installed/);
 });
 
-test('blur-target panels suppress box-shadow so BMS blur stays inside the panel', () => {
+test('panels carry no box-shadow (penumbra reads as an outside halo; BMS extents include it)', () => {
     const css = read('../stylesheet.css');
-    // BMS sizes its blur actor from transformed extents, which include
-    // box-shadow overflow; a shadowed blur target grows a halo outside the
-    // panel (verified live on Shell 51.2 with BMS enabled).
-    assert.match(css, /\.sa-panel\.bms-popup-blur-target[\s\S]*?box-shadow: none;/);
-    assert.match(css, /\.sa-layout-card\.bms-popup-blur-target/);
+    // Panel shadows were removed entirely: their soft penumbra over the
+    // wallpaper read as a blurred halo outside the panel, and BMS sizes its
+    // blur actor from transformed extents (which include shadow overflow).
+    assert.doesNotMatch(css, /box-shadow: 0 14px 36px/);
+    assert.doesNotMatch(css, /box-shadow: 0 18px 46px/);
 });
 
 test('panel falls back to a solid background without a blur provider', () => {

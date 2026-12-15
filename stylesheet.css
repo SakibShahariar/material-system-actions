@@ -23,7 +23,6 @@
     color: var(--on_surface, #e2e2e9);
     background-color: var(--surface_container_low, #1a1b20);
     border: 1px solid var(--outline_variant, #44464f);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.30);
 }
 
 .sa-panel { border-radius: 20px; padding: 20px; }
@@ -137,16 +136,6 @@
     /* Blur my Shell reads the corner radius from this theme node. Keep it in
      * the stylesheet as well as inline so the blur stays circular. */
     border-radius: 999px !important;
-}
-/* BMS sizes its blur actor from the target's transformed extents, which
- * include box-shadow overflow — a panel shadow would inflate the blur past
- * the panel edges (visible halo). Suppress the shadow while the surface is
- * a blur target; _applyPanelOpacity removes the class without a blur
- * provider, which restores the shadow in no-blur mode. */
-.sa-panel.bms-popup-blur-target,
-.sa-panel-flat.bms-popup-blur-target,
-.sa-layout-card.bms-popup-blur-target {
-    box-shadow: none;
 }
 /* Confirmation sheets keep the Matugen theme surface while still being
  * blurred by BMS, despite BMS forcing a generic dark/light background. */
@@ -534,7 +523,6 @@
     border-radius: 20px;
     background-color: var(--surface, #121318);
     border: 1px solid var(--outline_variant, #44464f);
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
 }
 
 .sa-layout-card .sa-card-header {
