@@ -24,11 +24,11 @@ Persistent repository-specific record of commit-level CI checks and red-cross in
 
 - Repository: `SakibShahariar/material-system-actions`
 - Default branch: `main`
-- Checkpoint SHA: `a3b2b7019df9c206cf461b253b5b98e82d964ec6`
+- Checkpoint SHA: `cd15326a27e17a5ac4df753142ad3b848afb83eb`
 - Initialized: 2026-11-02
 - Baseline: latest branch tip queried through combined commit-status endpoint; empty status list recorded as **unavailable**, not green/red. Older history was not retroactively audited during setup.
-- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06` and `a3b2b7019df9c206cf461b253b5b98e82d964ec6` verified green the same day.
-- Next session: review commits after this checkpoint, including the commit that carried the inline solid-fallback fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
+- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06`, `a3b2b7019df9c206cf461b253b5b98e82d964ec6` and `cd15326a27e17a5ac4df753142ad3b848afb83eb` verified green the same day.
+- Next session: review commits after this checkpoint, including the commit that carried the un-nested panel-surface var fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
 
 ## Initial baseline
 
@@ -348,3 +348,12 @@ Reviewed the commit after the previous checkpoint. Live Shell 51.2 testing showe
 | Commit SHA | Subject | CI result | Workflow run | Follow-up |
 |---|---|---|---|---|
 | `a3b2b7019df9c206cf461b253b5b98e82d964ec6` | `fix(radial): use add/remove style class API for the no-blur fallback` | green | [49531842279](https://github.com/SakibShahariar/material-system-actions/actions/runs/49531842279) | 228 tests passed; audit checkpoint advanced to this commit. |
+
+
+## 2026-12-15 inline solid-fallback verification
+
+Reviewed the commit after the previous checkpoint. Portal screenshots on Shell 51.2 (BMS off) drove this change: the Radial disc went solid via the inline background-token swap, while Card's panel exposed that the nested-`var()` `!important` rule on `.sa-panel` surfaces is invalid in St and overrides inline backgrounds with unset. This ledger update rides along in the following un-nested-var CSS fix.
+
+| Commit SHA | Subject | CI result | Workflow run | Follow-up |
+|---|---|---|---|---|
+| `cd15326a27e17a5ac4df753142ad3b848afb83eb` | `fix(panels): paint solid fallback backgrounds inline when no blur provider` | green | [49537143041](https://github.com/SakibShahariar/material-system-actions/actions/runs/49537143041) | 228 tests passed; audit checkpoint advanced to this commit. |

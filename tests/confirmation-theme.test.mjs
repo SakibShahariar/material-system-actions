@@ -14,7 +14,10 @@ test('confirmation sheets keep the theme surface while using BMS blur', () => {
 
     const css = read('../stylesheet.css');
     assert.match(css, /\.bms-popup-blur-target\.sa-panel \{/);
-    assert.match(css, /background-color: var\(--sa-panel-surface, var\(--surface_container_low/);
+    assert.match(css, /background-color: var\(--sa-panel-surface, #1a1b20\) !important;/);
+    // Nested var() is invalid in St: the declaration drops to unset and, as
+    // !important, overrides even the inline solid fallback (verified live).
+    assert.doesNotMatch(css, /var\(--sa-panel-surface, var\(/);
     assert.match(css, /border-color: var\(--outline_variant/);
 });
 
