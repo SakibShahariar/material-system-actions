@@ -43,6 +43,7 @@ test('confirmation reuses the existing BMS blur target so its surface is not los
     assert.match(base, /if \(previousChild\) previousChild\.show\(\)/);
     assert.doesNotMatch(base, /hiddenChildren/);
     assert.match(base, /previousCarrierStyle/);
+    assert.match(base, /carrier\.add_style_class_name\('bms-popup-blur-target'\)[\s\S]*?this\.dialog\._applyPanelOpacity\?\.\(\)/);
     assert.match(base, /carrier\.set_style\?\.\(style\.replace\(\/border-radius:\\s\*999px\/, 'border-radius: 20px'\)\)/);
 });
 
