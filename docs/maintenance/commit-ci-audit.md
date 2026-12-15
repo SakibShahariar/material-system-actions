@@ -24,11 +24,11 @@ Persistent repository-specific record of commit-level CI checks and red-cross in
 
 - Repository: `SakibShahariar/material-system-actions`
 - Default branch: `main`
-- Checkpoint SHA: `996bc6f14b74f2246fc0057ebfae5a9c7b3788b0`
+- Checkpoint SHA: `7eb0e8a173ee2140a5c184375fcba69ed65b3788`
 - Initialized: 2026-11-02
 - Baseline: latest branch tip queried through combined commit-status endpoint; empty status list recorded as **unavailable**, not green/red. Older history was not retroactively audited during setup.
-- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06`, `a3b2b7019df9c206cf461b253b5b98e82d964ec6`, `cd15326a27e17a5ac4df753142ad3b848afb83eb` and `996bc6f14b74f2246fc0057ebfae5a9c7b3788b0` verified green the same day.
-- Next session: review commits after this checkpoint, including the commit that carried the no-blur bms-class drop fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
+- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06`, `a3b2b7019df9c206cf461b253b5b98e82d964ec6`, `cd15326a27e17a5ac4df753142ad3b848afb83eb`, `996bc6f14b74f2246fc0057ebfae5a9c7b3788b0` and `7eb0e8a173ee2140a5c184375fcba69ed65b3788` verified green the same day.
+- Next session: review commits after this checkpoint, including the commit that carried the inline-!important panel fix and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
 
 ## Initial baseline
 
@@ -366,3 +366,12 @@ Reviewed the commit after the previous checkpoint. Live portal screenshots on Sh
 | Commit SHA | Subject | CI result | Workflow run | Follow-up |
 |---|---|---|---|---|
 | `996bc6f14b74f2246fc0057ebfae5a9c7b3788b0` | `fix(theme): un-nest panel surface var so panel backgrounds paint without BMS` | green | [49557833923](https://github.com/SakibShahariar/material-system-actions/actions/runs/49557833923) | 228 tests passed; audit checkpoint advanced to this commit. |
+
+
+## 2026-12-15 no-blur bms-class drop verification
+
+Reviewed the commit after the previous checkpoint. Live portal screenshots on Shell 51.2 (BMS off, bright wallpaper) proved dropping the `bms-*` classes plus a normal inline background still does not paint Card's panel: the stylesheet's cascaded invalid-`var()` declaration on `.sa-panel` wins over a non-important inline style set via `set_style()` (Radial's constructor-styled wrapper and post-open focus styles do paint). The following commit promotes the no-blur inline backgrounds to `!important`. This ledger update rides along in that commit.
+
+| Commit SHA | Subject | CI result | Workflow run | Follow-up |
+|---|---|---|---|---|
+| `7eb0e8a173ee2140a5c184375fcba69ed65b3788` | `fix(panels): drop bms classes in no-blur mode so inline solid backgrounds paint` | green | [49558321890](https://github.com/SakibShahariar/material-system-actions/actions/runs/49558321890) | 228 tests passed; audit checkpoint advanced to this commit. |
