@@ -39,7 +39,9 @@ test('panel falls back to a solid background without a blur provider', () => {
     assert.match(source, /blur-my-shell@aunetx/);
     assert.match(source, /material-blur@SakibShahariar\.github\.io/);
     assert.match(source, /_blurIsActive\(\)/);
-    assert.match(source, /if \(!this\._blurIsActive\(\)\)\s*opacity = 1\.0;/);
+    assert.match(source, /const blurActive = this\._blurIsActive\(\);/);
+    assert.match(source, /if \(!blurActive\)\s*opacity = 1\.0;/);
+    assert.match(source, /toggle_style_class_name\('sa-no-blur', !blurActive\)/);
     const readme = read('../README.md');
     assert.match(readme, /solid background/);
 });

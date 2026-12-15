@@ -138,6 +138,12 @@
      * the stylesheet as well as inline so the blur stays circular. */
     border-radius: 999px !important;
 }
+/* Without a blur provider the radial disc has nothing behind it, so it falls
+ * back to a solid themed disc (toggled from _applyPanelOpacity). */
+.bms-popup-blur-target.sa-layout-radial.sa-no-blur {
+    background-color: var(--surface_container_low, #1a1b20) !important;
+    border-color: var(--outline_variant, #44464f) !important;
+}
 /* Confirmation sheets keep the Matugen theme surface while still being
  * blurred by BMS, despite BMS forcing a generic dark/light background. */
 .bms-popup-blur-target.sa-panel {
