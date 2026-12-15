@@ -25,7 +25,9 @@ test('radial falls back to a solid disc when no blur provider is active', () => 
     const css = read('../stylesheet.css');
     assert.match(css, /\.bms-popup-blur-target\.sa-layout-radial\.sa-no-blur \{[\s\S]*?background-color: var\(--surface_container_low/);
     const dialog = read('../lib/dialog.js');
-    assert.match(dialog, /toggle_style_class_name\('sa-no-blur', !blurActive\)/);
+    assert.match(dialog, /add_style_class_name\('sa-no-blur'\)/);
+    assert.match(dialog, /remove_style_class_name\('sa-no-blur'\)/);
+    assert.doesNotMatch(dialog, /toggle_style_class_name/);
 });
 
 test('panel-opacity updates do not rewrite transparent layout inline styles', () => {
