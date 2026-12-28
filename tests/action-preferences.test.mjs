@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BUILTIN_ACTION_IDS} from '../lib/action-ids.js';
-import {applyActionPreferences} from '../lib/action-preferences.js';
+import {applyActionPreferences, normalizeActionOrder, areAllActionsHidden} from '../lib/action-preferences.js';
 
 const makeSettings = (order, hidden = []) => ({
     get_strv(key) {
@@ -135,8 +135,6 @@ test('shows Hibernate only when logind reports support or an authentication chal
     assert.equal(isHibernateCapabilityAvailable('na'), false);
     assert.equal(isHibernateCapabilityAvailable(undefined), false);
 });
-
-import {normalizeActionOrder, areAllActionsHidden} from '../lib/action-preferences.js';
 
 test('normalizes preference order by dropping stale IDs and duplicates', () => {
     const available = [{id: 'lock'}, {id: 'custom-vpn'}, {id: 'shutdown'}];
