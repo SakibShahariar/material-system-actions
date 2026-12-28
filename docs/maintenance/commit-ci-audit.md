@@ -24,11 +24,11 @@ Persistent repository-specific record of commit-level CI checks and red-cross in
 
 - Repository: `SakibShahariar/material-system-actions`
 - Default branch: `main`
-- Checkpoint SHA: `220a08f612b0ed9d07555d8d66a279a8f7e23e9a`
+- Checkpoint SHA: `5f630396abfa32ed2a8712927c0adfed77d8c232`
 - Initialized: 2026-11-02
 - Baseline: latest branch tip queried through combined commit-status endpoint; empty status list recorded as **unavailable**, not green/red. Older history was not retroactively audited during setup.
-- Last audited: 2026-12-15 incremental audit through `27f822bf94595b9337ca488063587845080aa663` (108 commits after `45cfc1ee8b906da968558a413a7c8b6acf4bce05`: 100 green, 6 red, 2 unavailable), plus `e7b4e117db5443edf42d57270a0ead55e0c7fa06`, `a3b2b7019df9c206cf461b253b5b98e82d964ec6`, `cd15326a27e17a5ac4df753142ad3b848afb83eb`, `996bc6f14b74f2246fc0057ebfae5a9c7b3788b0`, `7eb0e8a173ee2140a5c184375fcba69ed65b3788`, `704e4eb39b815946bc5ae737f237d73bb389b030`, `3fb99342b786bd204f6885d9b93dad0077626b52` and `220a08f612b0ed9d07555d8d66a279a8f7e23e9a` verified green the same day.
-- Next session: review commits after this checkpoint, including the commit that carried the panel-shadow removal and this ledger update; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
+- Last audited: 2026-12-28 incremental audit through `5f630396abfa32ed2a8712927c0adfed77d8c232` (80 commits after `220a08f612b0ed9d07555d8d66a279a8f7e23e9a`: 15 green, 65 red; all 80 had completed push workflows).
+- Next session: review commits after this checkpoint; carry forward the unavailable entries `d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed` and `a05f58c458ba200a632edf144003e2193e13ae93` until run evidence exists; investigate any older red/pending commit specifically identified by the owner.
 
 ## Initial baseline
 
@@ -197,7 +197,6 @@ Reviewed the three commits after the previous checkpoint. The initial logging co
 ## 2026-11-06 confirmation focus restoration verification
 
 Reviewed the commit after the previous checkpoint. Issue #55 now restores focus to the originating action after destructive and suspend-inhibitor confirmation cleanup, with a preferred-focus fallback if the original widget is no longer on the stage. The automated contract test and full CI passed; live keyboard focus validation remains pending.
-
 | Commit SHA | Subject | CI result | Workflow run | Follow-up |
 |---|---|---|---|---|
 | `b1eae7c3b44582a7d7c7c6d2b02451ba795716cd` | `fix(a11y): restore focus after confirmation (#55)` | green | [42202443168](https://github.com/SakibShahariar/material-system-actions/actions/runs/42202443168) | 83 tests passed; issue #55 remains Category B for live focus checks. |
@@ -297,7 +296,6 @@ The first extraction commit for issue #66 revealed three stale test expectations
 | `cdf8cf1c99aed01aeb8db3d2e5fc9525cacf30af` | `refactor(a11y): share confirmation overlay component (#66)` | red | [42204162372](https://github.com/SakibShahariar/material-system-actions/actions/runs/42204162372) | `node --test --experimental-test-coverage` | Stale accessible-name/focus assertions and malformed regex in new source-contract test; corrected in the next commit. |
 
 - Corrective commit and final CI result: pending.
-
 
 ## 2026-11-06 shared confirmation overlay verification
 
@@ -402,3 +400,37 @@ Reviewed the commit after the previous checkpoint. Live portal screenshots on Sh
 | Commit SHA | Subject | CI result | Workflow run | Follow-up |
 |---|---|---|---|---|
 | `220a08f612b0ed9d07555d8d66a279a8f7e23e9a` | `fix(theme): suppress panel shadow while surface is a BMS blur target` | green | [49565938179](https://github.com/SakibShahariar/material-system-actions/actions/runs/49565938179) | 229 tests passed; audit checkpoint advanced to this commit. |
+
+## 2026-12-28 incremental audit
+
+Reviewed every commit after the prior checkpoint 220a08f612b0ed9d07555d8d66a279a8f7e23e9a through 5f630396abfa32ed2a8712927c0adfed77d8c232. All 80 commits had a completed push workflow: 15 green and 65 red. The red results are preserved as historical intermediate failures; they were caused by in-progress source-contract/test updates or formatting corrections. Each workstream below has a later green corrective/final run. No run in this range was pending or unavailable.
+
+| Workstream | Representative red-run diagnosis | Corrective/final green evidence |
+|---|---|---|
+| #94 Lock & Suspend | The existing source-contract test still encoded lock-before-inhibitor ordering; subsequent assertions also sliced the method at the wrong boundary and expected the old Promise handler. | Commit 3d2998722f5bcd6326aa5d9b1c5107e909066834, run [52238056231](https://github.com/SakibShahariar/material-system-actions/actions/runs/52238056231), green. |
+| #101 Preferences import | Early runs inherited the #94 failing test. The layout-ID and delayed GSettings implementation later passed the complete suite. | Same corrective run [52238056231](https://github.com/SakibShahariar/material-system-actions/actions/runs/52238056231), green; later full-head run [52265604218](https://github.com/SakibShahariar/material-system-actions/actions/runs/52265604218), green. |
+| #96 Process and notification lifecycle | Existing source-contract assertions expected action IDs to be passed for built-ins and expected the old notification recheck shape; the concurrent-process test also needed formatting correction. | Commit 3ac2ecaec14b651f7de7978feac539f69a3b93bd, run [52238352230](https://github.com/SakibShahariar/material-system-actions/actions/runs/52238352230), green. |
+| #100 Keyboard shortcuts | The final reserved-key behavior and Preferences error text passed; intermediate red runs were in the overlapping #95 test/formatting chain, not a remaining shortcut defect. | Commits 2d9c103665612dbec44b19ca5932133e53c8d63d and 107f893b7bbb9f44b5a6dde372926a9495fe4760, runs [52263198452](https://github.com/SakibShahariar/material-system-actions/actions/runs/52263198452) and [52263203363](https://github.com/SakibShahariar/material-system-actions/actions/runs/52263203363), green. |
+| #95 Dynamic action refresh | Initial refresh/cache assertions were updated as the cache became stale-while-refreshing and logind failures preserved last-known-good session/power actions. The Hybrid Sleep source-contract test was updated for the explicit unknown/error state. | Commit e824ba36d817b60d48a1a70950fdca0b57cd209f, run [52263358573](https://github.com/SakibShahariar/material-system-actions/actions/runs/52263358573), green; latest refresh/signal changes and tests passed in [52265604218](https://github.com/SakibShahariar/material-system-actions/actions/runs/52265604218), green. |
+| #102 Banner wallpaper | The layout test still expected clipping on bannerContent after clipping moved to wallpaperLayer; formatting and fallback assertions were corrected. | Run [52265537222](https://github.com/SakibShahariar/material-system-actions/actions/runs/52265537222), green, covering the GNOME wallpaper implementation and tests. |
+| #97 Preferences action groups | Several iterations of new test fixtures failed formatting. The final implementation and wildcard/built-in metadata contract tests were consolidated into the existing action-cache test suite. | Run [52265537222](https://github.com/SakibShahariar/material-system-actions/actions/runs/52265537222), green. |
+
+### Historical red commit SHAs
+
+The following exact commit SHAs remain recorded as red; they are not reclassified as green. Their corrective evidence is in the workstream table above.
+
+- #94: ecef03df50b70d763840b956ab2c3de1da578a0a; e193c048a7984ea7784e00ff10db9e022fed479c; fdfceb2a8a661b1987ab28c0164dfe06e1c981cf; 3c21d4e28790b8664454982be01f357f54033fc2; 3e08808a0652bf8be87a10d4da2a7b278b99940d.
+- #101: 7591dd74365f8efb579e1f3be42e64bd6035deee; bd9eb72be40b55fbacbc98a15bc1c24402205ea0; 7007e0f64e7caea3e931c2231375d081f2f8d5f2; 2033790a93545156a00c5561113b192f7e79f206; d202688a14263f4a724674b06a73b888c7b7d7ca.
+- #96: 2abde120fd0c1d0a3fe783ca4ba7c14f0a252470; 904a5ec44be07f736ab47c37ca58fcf7c291c4d6; c5ac87e383078938265cceac99929932700509f4; 2aa41e0c39bb7ea1e611ce5f669a3c15e9066f27; 982d03e1aac0a01960ae6f81a9896100bfcc866a; 6df9ca917c46c8f0c33e981ff21cf386ff8c9f13; 6ef17a52688612c3f2cfde41c0e973c59760b33b.
+- #95: 99599617422b9199abf8deab4b93940b911580cd; 7851b35aa92cc1dd238c06117f588b3165e2bf22; 30df3075b7369f9fe018b6ddef81ceb40708de94; 28713c8598df4130229b730921d26161d1bba9e0; 2735d27bced2e7ac8df8d66d9829ee02c50e0159; f8c5e91ef522ce86cc52d0466af3bd65e3f5b765; 5a9945ee69d8746fe7c33791aea4dfee7c8c0d54; dc7ac9b2ea5d11da48dcaffcd78d2cbade791c7f; 55ba1c73b1b4772ab3b1ee39003fd1dd6d05895a; 2cf6c47ec8a9d6e12426fd1d05c7b3f844ff3ad2.
+- #100: cf5cd5837febbc6401298a182ebef9a93c3def73; 0f9dbb024a05ea6430d89b6c6bb513bb0ad06749.
+- #102: 19382f005d4b8cf4fd20bfed6fb8421317692990; ac1968495356250e31ee57147d9e9be3792a40c3; 804ba3400a29b148392d3273f93d1e07baf2bfd1; 2bf5686d3b33ca2bb9452f72225675da1488ea25; 601f204446e1385131cabf360df5b6f39b3b6529; 215bb19dbe3a64ce7dafb699245504389217b012; 417c5b6e8a92721256bc57274379c33aebdc1984; ff8066363400ed447793b73d77b3b1346f6fb0dc.
+- #97: 9a9f5e49efd108012908afc461ed6da15042f546; e978269dcbea6cd32651e8db91c7448e9ada5b28; 68b50d0e6ef25cab24e87247fc7e367e782663ee; 39b3aed7dca3db42a00793db10ad99324b308988; 7a061a6d9bba33e422613b7519590b4312c1f805; 458aed1b7e5e4f5ec4267833f37d627f040625dd; 57ee6c0590110a7f469f95784dbcd08595f2f156; 0816bcac0daf4dd2507b2ab00475177b54b02170; fc14986979f7c187b91b3ade7b33716b0d668230; 3c7e31f3aa8c497703d5b26f11e7ffd3e576045a; f3fa8a4a90005b1992847620a442f47c3b09555c; 9149386437471780b995f62702835e6a9fe64e3e; 0af9af45ea1912b55e3fa8d8c78e5bfba9c4b45d; 0c9c2ff897c5565757460b8cc4e880b4030921b1; c14ab120ff07f79fb6aa2d74bb808a9e4ca57f7f; 2d026cc89d813463e6fd09690dae6bbca4120fac; 921ee8b65b5b2918d3c48e26c757c82faaede59b; 5f36ff8dacd2011eac561f062b0ffdb52e12ead5; 96009a045a1534a2f55b32f69ab25327de6365a8; 4a340fe0a77394dda7191e20a59bcffed8669e8f; b44e55639abd5127536bc71de2fb64473083e081; 898f073a556b2f9fda22398275f94401c62a3696; 2746d6428d739c9ce2fea3cdcb4d2e588185744a; 3bd1eb813547e970f6a127847fc95cd049284f28; 8beaff307448a9127ef45389381e1b87e128aba0; 4e395a7c15ee2f901eda30fe8f64fceeb4212681; be9ecbecfde4a42e4d05d8efdfcfd25ac3d37259; 6dd9f8f631dfdad57a8fe73fbfaa0b50e192ff34.
+
+### Final verified state
+
+- Current branch head: 5f630396abfa32ed2a8712927c0adfed77d8c232.
+- Latest full CI: [52265604218](https://github.com/SakibShahariar/material-system-actions/actions/runs/52265604218), completed green. Lint, formatting, packaging preflight/checksum, JavaScript syntax, all tests, strict GSettings schema compilation, archive creation, and archive integrity passed.
+- Remaining verification is runtime-only: live GNOME checks for Lock & Suspend, process notifications/cancellation, dynamic logind refresh, Preferences grouping, and Banner wallpaper changes. Multi-monitor/Orca/screenshot issues #10, #13, #15, and #17 remain separate.
+- Older unavailable entries d63b594705f9f9ff30698dcf071a2b2ac6bbd1ed and a05f58c458ba200a632edf144003e2193e13ae93 remain carried forward.
+
