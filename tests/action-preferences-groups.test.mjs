@@ -13,7 +13,7 @@ test('wildcard preferences order and hide all dynamic switch-user actions', () =
         }
     };
     const ordered = applyActionPreferences(actions, orderSettings);
-    assert.deepEqual(ordered, actions);
+    assert.deepEqual(ordered.map(action => action.id), ['shutdown', 'switch-user-4', 'switch-user-5', 'lock']);
     const hiddenSettings = {
         get_strv(key) {
             if (key === 'action-order') return ['switch-user-*', 'lock'];
