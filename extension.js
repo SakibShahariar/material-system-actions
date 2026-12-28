@@ -21,15 +21,16 @@ const DBUS_XML = `<node><interface name="org.gnome.Shell.Extensions.MaterialSyst
 export default class MaterialSystemActionsExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
-        // Warm optional logind discovery once at idle so opening the popup
-        // never blocks on session enumeration or capability checks.
-        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
-            try {
-                setCachedDynamicActions(discoverDynamicActions(this._settings));
-            } catch (_e) {
-                setCachedDynamicActions({session: [], power: []});
-            }
+        // Warm optional logind discovery at idle, then refresh before the
+        // cache TTL expires. Keep the last successful result on refresh errors.
+        this._dynamicActionsWarmupId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._dynamicActionsWarmupId = 0;
+            this._refreshDynamicActions();
             return GLib.SOURCE_REMOVE;
+        });
+        this._dynamicActionsRefreshId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 45, () => {
+            this._refreshDynamicActions();
+            return GLib.SOURCE_CONTINUE;
         });
         this._dialog = null;
         this._dbusObject = null;
@@ -55,6 +56,14 @@ export default class MaterialSystemActionsExtension extends Extension {
     }
 
     disable() {
+        if (this._dynamicActionsWarmupId) {
+            GLib.source_remove(this._dynamicActionsWarmupId);
+            this._dynamicActionsWarmupId = 0;
+        }
+        if (this._dynamicActionsRefreshId) {
+            GLib.source_remove(this._dynamicActionsRefreshId);
+            this._dynamicActionsRefreshId = 0;
+        }
         Main.wm.removeKeybinding('toggle-system-actions');
         this._close();
         cleanupProcesses();
@@ -66,6 +75,17 @@ export default class MaterialSystemActionsExtension extends Extension {
             this._dbusOwnerId = 0;
         }
         this._settings = null;
+    }
+
+    _refreshDynamicActions() {
+        try {
+            const actions = discoverDynamicActions(this._settings);
+            if (!actions || !Array.isArray(actions.session) || !Array.isArray(actions.power))
+                throw new Error('Dynamic action discovery returned an invalid result.');
+            setCachedDynamicActions(actions);
+        } catch (error) {
+            log('material-system-actions: dynamic action refresh failed: ' + error.message);
+        }
     }
 
     _getStatus() {
