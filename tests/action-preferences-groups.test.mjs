@@ -10,7 +10,7 @@ test('dynamic switch-user actions share one order group', () => {
     const second = {id: 'switch-user-5'};
     const lock = {id: 'lock'};
     const shutdown = {id: 'shutdown'};
-    const settings = {get_strv: key => (key === 'action-order' ? ['shutdown', 'switch-user-*', 'lock'] : [])};
+    const settings = {get_strv: key => key === 'action-order' ? ['shutdown', 'switch-user-*', 'lock'] : []};
     const ordered = applyActionPreferences([lock, first, second, shutdown], settings);
     assert.deepEqual(ordered, [shutdown, first, second, lock]);
 });
@@ -19,7 +19,7 @@ test('one visibility preference hides every dynamic switch-user action', () => {
     const first = {id: 'switch-user-4'};
     const second = {id: 'switch-user-5'};
     const lock = {id: 'lock'};
-    const settings = {get_strv: key => (key === 'action-order' ? ['switch-user-*', 'lock'] : ['switch-user-*'])};
+    const settings = {get_strv: key => key === 'action-order' ? ['switch-user-*', 'lock'] : ['switch-user-*']};
     assert.deepEqual(applyActionPreferences([first, second, lock], settings), [lock]);
     assert.equal(areAllActionsHidden([first.id, second.id], ['switch-user-*']), true);
 });
