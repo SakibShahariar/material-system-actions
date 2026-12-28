@@ -80,8 +80,9 @@ export default class MaterialSystemActionsExtension extends Extension {
     _refreshDynamicActions() {
         try {
             const actions = discoverDynamicActions(this._settings);
-            if (!actions || !Array.isArray(actions.session) || !Array.isArray(actions.power))
+            if (!actions || !Array.isArray(actions.session) || !Array.isArray(actions.power)) {
                 throw new Error('Dynamic action discovery returned an invalid result.');
+            }
             setCachedDynamicActions(actions);
         } catch (error) {
             log('material-system-actions: dynamic action refresh failed: ' + error.message);
