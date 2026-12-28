@@ -23,6 +23,7 @@ test('Banner reads GNOME wallpaper settings and follows wallpaper/theme changes'
     assert.match(banner, /changed::picture-uri/);
     assert.match(banner, /changed::color-scheme/);
     assert.match(banner, /selectWallpaperUri\(/);
+    assert.match(banner, /Gio\.File\.new_for_uri\(uri\)/);
     assert.match(banner, /!file\.get_path\(\) \|\| !file\.query_exists\(null\)/);
     assert.match(banner, /catch \(_e\) \{[\s\S]*?placeholder\(\)/);
     assert.match(banner, /backgroundSettings\.disconnect\(signalId\)/);
