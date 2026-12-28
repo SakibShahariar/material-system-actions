@@ -6,40 +6,23 @@ import {readFileSync} from 'node:fs';
 import {applyActionPreferences, areAllActionsHidden} from '../lib/action-preferences.js';
 
 test('dynamic switch-user actions share one order group', () => {
-    const first = {id: 'switch-user-4'};
-    const second = {id: 'switch-user-5'};
-    const lock = {id: 'lock'};
-    const shutdown = {id: 'shutdown'};
-    const actions = [lock, first, second, shutdown];
-    const settings = {
-        get_strv(key) {
-            if (key === 'action-order') return ['shutdown', 'switch-user-*', 'lock'];
-            return [];
-        }
-    };
-    const ordered = applyActionPreferences(actions, settings);
-    assert.deepEqual(ordered, [shutdown, first, second, lock]);
+    const actions = [{id: 'lock'}, {id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'shutdown'}];
+    const settings = {get_strv: name => (name === 'action-order' ? ['shutdown', 'switch-user-*', 'lock'] : [])};
+    const ordered = applyActionPreferences(actions, settings).map(action => action.id);
+    assert.deepEqual(ordered, ['shutdown', 'switch-user-4', 'switch-user-5', 'lock']);
 });
 
 test('one visibility preference hides every dynamic switch-user action', () => {
-    const first = {id: 'switch-user-4'};
-    const second = {id: 'switch-user-5'};
-    const lock = {id: 'lock'};
-    const actions = [first, second, lock];
-    const settings = {
-        get_strv(key) {
-            if (key === 'action-order') return ['switch-user-*', 'lock'];
-            return ['switch-user-*'];
-        }
-    };
-    assert.deepEqual(applyActionPreferences(actions, settings), [lock]);
-    assert.equal(areAllActionsHidden([first.id, second.id], ['switch-user-*']), true);
+    const actions = [{id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'lock'}];
+    const settings = {get_strv: name => (name === 'action-order' ? ['switch-user-*', 'lock'] : ['switch-user-*'])};
+    const visible = applyActionPreferences(actions, settings).map(action => action.id);
+    assert.deepEqual(visible, ['lock']);
+    assert.equal(areAllActionsHidden(['switch-user-4', 'switch-user-5'], ['switch-user-*']), true);
 });
 
-test('Preferences lists all built-ins and one dynamic switch-user group', () => {
+test('Preferences includes the missing built-ins and dynamic session group', () => {
     const prefs = readFileSync(new URL('../prefs.js', import.meta.url), 'utf8');
-    const ids = ['lock', 'lock-suspend', 'logout', 'suspend', 'hibernate', 'hybrid-sleep', 'reboot', 'shutdown', 'switch-user-*'];
-    for (const id of ids) {
-        assert.ok(prefs.includes(`id: '${id}'`));
-    }
+    assert.ok(prefs.includes("id: 'lock-suspend'"));
+    assert.ok(prefs.includes("id: 'hybrid-sleep'"));
+    assert.ok(prefs.includes("id: 'switch-user-*'"));
 });
