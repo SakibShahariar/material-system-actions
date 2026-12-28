@@ -40,6 +40,7 @@ test('invalid imports are rejected safely', () => {
     assert.throws(() => parsePreferencesImport('{"version":1}'), /settings object/);
     assert.throws(() => parsePreferencesImport('{"version":1,"settings":{"panel-opacity":0.5}}'), /Unknown preference key/);
     assert.throws(() => parsePreferencesImport('{"version":1,"settings":{"style":7}}'), /must be a string/);
+    assert.throws(() => parsePreferencesImport('{"version":1,"settings":{"style":"not-a-layout"}}'), /Unsupported layout style/);
     assert.throws(() => parsePreferencesImport('{"version":1,"settings":{"action-order":[1]}}'), /array of strings/);
 });
 
