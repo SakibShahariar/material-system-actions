@@ -27,6 +27,7 @@ test('Lock & Suspend checks inhibitors before locking and awaits lock completion
     const lockFlow = base.slice(base.indexOf('_runLockThenSuspend('), base.indexOf('_querySleepInhibitors()'));
     assert.match(lockFlow, /spawnCommand\(\['loginctl', 'lock-session'\], 'Lock'\)/);
     assert.match(lockFlow, /locking\.then\(/);
+    assert.match(lockFlow, /if \(!locked\) return/);
     assert.match(lockFlow, /\.catch\(error => this\._notifyActionFailure\('Lock', error\)\)/);
     assert.match(lockFlow, /systemctl', '--ignore-inhibitors', 'suspend/);
 });
