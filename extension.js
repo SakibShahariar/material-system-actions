@@ -11,7 +11,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {SystemActionsDialog} from './lib/dialog.js';
 import {cleanupProcesses} from './lib/process.js';
 import {runningIndicator} from './lib/running-indicator.js';
-import {discoverDynamicActions, setCachedDynamicActions} from './lib/actions.js';
+import {discoverDynamicActions, getCachedDynamicActions, setCachedDynamicActions} from './lib/actions.js';
 import {STYLES, DEFAULT_STYLE} from './lib/layouts/registry.js';
 
 const DBUS_NAME = 'org.gnome.Shell.Extensions.MaterialSystemActions';
@@ -79,7 +79,7 @@ export default class MaterialSystemActionsExtension extends Extension {
 
     _refreshDynamicActions() {
         try {
-            const actions = discoverDynamicActions(this._settings);
+            const actions = discoverDynamicActions(this._settings, getCachedDynamicActions());
             if (!actions || !Array.isArray(actions.session) || !Array.isArray(actions.power)) {
                 throw new Error('Dynamic action discovery returned an invalid result.');
             }
