@@ -50,14 +50,17 @@ test('custom action spawning carries an id and the indicator watches it', () => 
     assert.match(process, /export function terminateCustomAction/);
 
     const base = read('../lib/layouts/base.js');
-    assert.match(base, /spawnCommand\(cmd, actionLabel, auditCustomAction, actionId\)/);
-    assert.match(base, /runningIndicator\.watch\(actionId, actionLabel\)/);
+    assert.match(base, /trackedActionId = auditCustomAction \? actionId : null/);
+    assert.match(base, /spawnCommand\(cmd, actionLabel, auditCustomAction, trackedActionId\)/);
+    assert.match(base, /runningIndicator\.watch\(trackedActionId, actionLabel\)/);
     assert.match(base, /get_boolean\('hold-to-confirm-enabled'\)/);
 });
 
 test('indicator uses a grace period, a Cancel action, and cleans up', () => {
     const source = read('../lib/running-indicator.js');
     assert.match(source, /GRACE_MS = 1500/);
+    assert.match(source, /this\._watchers\.has\(id\)/);
+    assert.match(source, /addTimer\(RECHECK_MS, check\)/);
     assert.match(source, /source\.addNotification\(notification\)/);
     assert.match(source, /source\.showNotification\(notification\)/);
     assert.match(source, /notification\.addAction\('Cancel'/);
