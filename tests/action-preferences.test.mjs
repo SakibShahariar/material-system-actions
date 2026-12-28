@@ -245,7 +245,6 @@ test('canonical built-in IDs match the actions exposed by getActions', () => {
     assert.deepEqual([...new Set(implementedIds)].sort(), [...BUILTIN_ACTION_IDS].sort());
 });
 
-
 test('groups dynamic switch-user actions for ordering and visibility', () => {
     const discovered = [{id: 'lock'}, {id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'shutdown'}];
     const grouped = makeSettings(['shutdown', 'switch-user-*', 'lock']);
