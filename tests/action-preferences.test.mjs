@@ -260,6 +260,6 @@ test('groups dynamic switch-user actions for ordering and visibility', () => {
 test('Preferences exposes every built-in action and a grouped dynamic session row', () => {
     const prefs = readFileSync(new URL('../prefs.js', import.meta.url), 'utf8');
     for (const id of ['lock', 'lock-suspend', 'logout', 'suspend', 'hibernate', 'hybrid-sleep', 'reboot', 'shutdown', 'switch-user-*']) {
-        assert.match(prefs, new RegExp(`id: '${id.replace('*', '\\\\*')}'`));
+        assert.ok(prefs.includes(`id: '${id}'`), `Preferences is missing action metadata for ${id}`);
     }
 });
