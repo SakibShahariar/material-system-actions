@@ -36,3 +36,15 @@ test('disable cancels wait operations but never terminates child processes', () 
     assert.equal(tracker.size, 0);
     assert.equal(tracker.cancelWaits(), 0);
 });
+
+
+test('terminate stops every concurrent process with the same action id', () => {
+    const tracker = new ProcessTracker();
+    const first = {terminated: false, force_exit() { this.terminated = true; }};
+    const second = {terminated: false, force_exit() { this.terminated = true; }};
+    tracker.track(first, {cancel() {}}, {id: 'custom-backup', label: 'Backup'});
+    tracker.track(second, {cancel() {}}, {id: 'custom-backup', label: 'Backup'});
+    assert.equal(tracker.terminate('custom-backup'), true);
+    assert.equal(first.terminated, true);
+    assert.equal(second.terminated, true);
+});
