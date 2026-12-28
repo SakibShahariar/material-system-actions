@@ -27,6 +27,11 @@ test('actions log bounded logind discovery outcomes in debug mode', () => {
     assert.match(source, /formatDiscoveryDiagnostic\('session properties', error/);
     assert.match(source, /formatDiscoveryDiagnostic\('ListSessions', error/);
     assert.match(source, /formatDiscoveryDiagnostic\('CanHibernate', error/);
+    assert.match(source, /return null;/);
+    assert.match(source, /previousSessions\.find\(action => action\.id === `switch-user-\$\{id\}`\)/);
+    assert.match(source, /previous\?\.session \?\? \[\]/);
+    assert.match(source, /previous\?\.power\?\.find\(action => action\.id === 'hibernate'\)/);
+    assert.match(source, /previous\?\.power\?\.find\(action => action\.id === 'hybrid-sleep'\)/);
     assert.match(source, /call_sync\([\s\S]*?500,[\s\S]*?\)/);
     assert.match(source, /call_sync\([\s\S]*?700,[\s\S]*?\)/);
     assert.match(source, /call_sync\([\s\S]*?1200,[\s\S]*?\)/);
