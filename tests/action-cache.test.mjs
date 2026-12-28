@@ -48,7 +48,6 @@ test('popup action list reads the cache instead of discovering synchronously', (
     assert.match(actions, /dynamicActionCache\.get\(\) \?\? dynamicActionCache\.getLastKnown\(\)/);
 });
 
-
 test('dynamic switch-user actions support grouped ordering and visibility', () => {
     const actions = [{id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'lock'}];
     const settings = {
