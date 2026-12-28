@@ -48,13 +48,13 @@ test('source keeps logind discovery and inhibitor checks asynchronous and bounde
     const actions = readFileSync(new URL('../lib/actions.js', import.meta.url), 'utf8');
     const base = readFileSync(new URL('../lib/layouts/base.js', import.meta.url), 'utf8');
     const extension = readFileSync(new URL('../extension.js', import.meta.url), 'utf8');
-    assert.doesNotMatch(actions, /Gio\\.DBus\\.system\\.call_sync/);
+    assert.doesNotMatch(actions, /Gio\.DBus\.system\.call_sync/);
     assert.match(actions, /export async function discoverDynamicActions/);
-    assert.match(actions, /Math\\.min\\(4, eligible\\.length\\)/);
+    assert.match(actions, /Math\.min\(4, eligible\.length\)/);
     assert.match(actions, /1200/);
     assert.match(actions, /900/);
-    assert.doesNotMatch(base, /Gio\\.DBus\\.system\\.call_sync/);
+    assert.doesNotMatch(base, /Gio\.DBus\.system\.call_sync/);
     assert.match(base, /async _querySleepInhibitors/);
-    assert.match(extension, /generation !== this\\._dynamicActionsGeneration/);
-    assert.match(extension, /this\\._dynamicActionsDisabled/);
+    assert.match(extension, /generation !== this\._dynamicActionsGeneration/);
+    assert.match(extension, /this\._dynamicActionsDisabled/);
 });
