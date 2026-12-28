@@ -20,6 +20,7 @@ const DBUS_XML = `<node><interface name="org.gnome.Shell.Extensions.MaterialSyst
 
 export default class MaterialSystemActionsExtension extends Extension {
     enable() {
+        this._dynamicActionsDisabled = false;
         this._settings = this.getSettings();
         this._dynamicActionsGeneration = 0;
         this._dynamicActionsDisabled = false;
