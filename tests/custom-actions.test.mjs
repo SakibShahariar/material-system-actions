@@ -65,6 +65,8 @@ test('labels, icons, and argv entries are bounded and validated', () => {
 test('confirmation and shortcut values are validated and reserved keys cannot be reused', () => {
     assert.throws(() => parseCustomActions(JSON.stringify([validAction({confirm: 'yes'})])), /confirm must be true or false/);
     assert.throws(() => parseCustomActions(JSON.stringify([validAction({key: 'l'})])), /already reserved or used/);
+    assert.throws(() => parseCustomActions(JSON.stringify([validAction({key: 'j'})])), /already reserved or used/);
+    assert.throws(() => parseCustomActions(JSON.stringify([validAction({key: 'k'})])), /already reserved or used/);
     assert.throws(() => parseCustomActions(JSON.stringify([validAction({key: 'X'})])), /key must be one lowercase letter/);
     assert.throws(() => parseCustomActions(JSON.stringify([validAction({key: 'x'}), validAction({id: 'custom-other', key: 'x'})])), /already reserved or used/);
 });
