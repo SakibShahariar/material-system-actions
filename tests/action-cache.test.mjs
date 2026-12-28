@@ -14,8 +14,10 @@ test('dynamic action discovery is cached with a TTL', () => {
     cache.set(actions, 0);
     assert.deepEqual(cache.get(500), actions);
     assert.equal(cache.get(1000), null);
+    assert.deepEqual(cache.getLastKnown(), actions);
     cache.clear();
     assert.equal(cache.get(500), null);
+    assert.equal(cache.getLastKnown(), null);
 });
 
 test('merge keeps built-in and dynamic actions without duplicates', () => {
@@ -38,4 +40,9 @@ test('popup action list reads the cache instead of discovering synchronously', (
     const extension = read('../extension.js');
     assert.match(extension, /discoverDynamicActions\(this\._settings\)/);
     assert.match(extension, /GLib\.idle_add/);
+    assert.match(extension, /GLib\.timeout_add_seconds\(GLib\.PRIORITY_DEFAULT, 45/);
+    assert.match(extension, /_dynamicActionsRefreshId/);
+    assert.match(extension, /GLib\.source_remove\(this\._dynamicActionsRefreshId\)/);
+    assert.match(extension, /dynamic action refresh failed/);
+    assert.match(actions, /dynamicActionCache\.get\(\) \?\? dynamicActionCache\.getLastKnown\(\)/);
 });
