@@ -189,11 +189,14 @@ export default class MaterialSystemActionsPreferences extends ExtensionPreferenc
 
         const ACTIONS = [
             {id: 'lock', label: 'Lock', description: 'Lock the current session'},
+            {id: 'lock-suspend', label: 'Lock & Suspend', description: 'Lock the session, then suspend the computer'},
             {id: 'logout', label: 'Log out', description: 'End the current session'},
             {id: 'suspend', label: 'Suspend', description: 'Suspend the computer'},
             {id: 'hibernate', label: 'Hibernate', description: 'Save the session to disk and power off, when supported'},
+            {id: 'hybrid-sleep', label: 'Hybrid Sleep', description: 'Save the session to disk and enter low-power sleep, when supported'},
             {id: 'reboot', label: 'Reboot', description: 'Restart the computer'},
-            {id: 'shutdown', label: 'Shutdown', description: 'Power off the computer'}
+            {id: 'shutdown', label: 'Shutdown', description: 'Power off the computer'},
+            {id: 'switch-user-*', label: 'Switch User', description: 'All available local graphical sessions. Appears in the popup only when another session is available.'}
         ];
         const actionGroup = new Adw.PreferencesGroup({
             title: 'System actions',
