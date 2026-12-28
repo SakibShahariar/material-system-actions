@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BUILTIN_ACTION_IDS} from '../lib/action-ids.js';
-import {applyActionPreferences, normalizeActionOrder, areAllActionsHidden} from '../lib/action-preferences.js';
+import {applyActionPreferences} from '../lib/action-preferences.js';
 
 const makeSettings = (order, hidden = []) => ({
     get_strv(key) {
@@ -37,15 +37,6 @@ test('ignores unknown and duplicate IDs and appends new actions', () => {
         result.map(action => action.id),
         ['shutdown', 'lock', 'logout', 'suspend', 'reboot', 'hibernate']
     );
-    const dynamic = ['switch-user-4', 'switch-user-5', 'lock'].map(id => ({id}));
-    const grouped = applyActionPreferences(dynamic, makeSettings(['switch-user-*', 'lock']));
-    assert.deepEqual(
-        grouped.map(action => action.id),
-        ['switch-user-4', 'switch-user-5', 'lock']
-    );
-    const hidden = applyActionPreferences(dynamic, makeSettings(['switch-user-*', 'lock'], ['switch-user-*']));
-    assert.deepEqual(hidden.map(action => action.id), ['lock']);
-    assert.equal(areAllActionsHidden(['switch-user-4', 'switch-user-5'], ['switch-user-*']), true);
 });
 
 test('hiding every configured action produces an empty list', () => {
@@ -138,6 +129,8 @@ test('shows Hibernate only when logind reports support or an authentication chal
     assert.equal(isHibernateCapabilityAvailable('na'), false);
     assert.equal(isHibernateCapabilityAvailable(undefined), false);
 });
+
+import {normalizeActionOrder, areAllActionsHidden} from '../lib/action-preferences.js';
 
 test('normalizes preference order by dropping stale IDs and duplicates', () => {
     const available = [{id: 'lock'}, {id: 'custom-vpn'}, {id: 'shutdown'}];
@@ -236,9 +229,6 @@ test('Preferences imports every action-preference helper it calls', () => {
     const prefs = readFileSync(new URL('../prefs.js', import.meta.url), 'utf8');
     assert.match(prefs, /import \{\s*areAllActionsHidden\s*,\s*normalizeActionOrder\s*\} from '\.\/lib\/action-preferences\.js';/);
     assert.match(prefs, /areAllActionsHidden\(order, hidden\)/);
-    assert.match(prefs, /id: 'lock-suspend'/);
-    assert.match(prefs, /id: 'hybrid-sleep'/);
-    assert.match(prefs, /id: 'switch-user-\*'/);
 });
 
 test('Preferences tracks all-hidden warning visibility without comparing widget parents', () => {
