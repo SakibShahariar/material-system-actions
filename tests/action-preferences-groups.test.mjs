@@ -2,6 +2,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {applyActionPreferences, areAllActionsHidden} from '../lib/action-preferences.js';
 
 test('wildcard preferences order and hide all dynamic switch-user actions', () => {
@@ -22,4 +23,11 @@ test('wildcard preferences order and hide all dynamic switch-user actions', () =
     };
     assert.deepEqual(applyActionPreferences(actions, hiddenSettings), [actions[2]]);
     assert.equal(areAllActionsHidden([actions[0].id, actions[1].id], ['switch-user-*']), true);
+});
+
+test('Preferences exposes missing built-ins and the dynamic session group', () => {
+    const prefs = readFileSync(new URL('../prefs.js', import.meta.url), 'utf8');
+    assert.ok(prefs.includes("id: 'lock-suspend'"));
+    assert.ok(prefs.includes("id: 'hybrid-sleep'"));
+    assert.ok(prefs.includes("id: 'switch-user-*'"));
 });
