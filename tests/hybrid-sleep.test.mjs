@@ -18,7 +18,8 @@ test('hybrid sleep is discovered from logind and hidden when unavailable', () =>
     assert.match(source, /function canHybridSleep\(\)/);
     assert.match(source, /'CanHybridSleep'/);
     assert.match(source, /isHibernateCapabilityAvailable\(reply\.deep_unpack\(\)\[0\]\)/);
-    assert.match(source, /if \(canHybridSleep\(\)\)/);
+    assert.match(source, /const hybridSleep = canHybridSleep\(\)/);
+    assert.match(source, /else if \(hybridSleep === null\)/);
     assert.match(source, /id: 'hybrid-sleep'[\s\S]*?destructive: true, key: 'y'/);
     assert.match(source, /cmd: \['systemctl', 'hybrid-sleep'\]/);
 });
