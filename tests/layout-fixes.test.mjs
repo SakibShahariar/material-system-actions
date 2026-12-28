@@ -107,5 +107,6 @@ test('capsule tile labels are centered under their icons', () => {
 test('banner wallpaper covers the banner by center-cropping', () => {
     const banner = read('../lib/layouts/banner.js');
     assert.match(banner, /load_file_async\(\s*file, bannerWidth, -1, paintScale, 1\)/);
-    assert.match(banner, /bannerContent\.set_clip\(0, 0, bannerWidth, bannerHeight\)/);
+    assert.match(banner, /wallpaperLayer\.set_clip\(0, 0, bannerWidth, bannerHeight\)/);
+    assert.match(banner, /wallpaperLayer\.add_child\(img\)/);
 });
