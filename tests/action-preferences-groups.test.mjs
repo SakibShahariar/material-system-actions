@@ -40,6 +40,6 @@ test('Preferences lists all built-ins and one dynamic switch-user group', () => 
     const prefs = readFileSync(new URL('../prefs.js', import.meta.url), 'utf8');
     const ids = ['lock', 'lock-suspend', 'logout', 'suspend', 'hibernate', 'hybrid-sleep', 'reboot', 'shutdown', 'switch-user-*'];
     for (const id of ids) {
-        assert.ok(prefs.includes('id: ' + "'" + id + "'"));
+        assert.ok(prefs.includes(`id: '${id}'`));
     }
 });
