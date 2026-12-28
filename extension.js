@@ -21,6 +21,8 @@ const DBUS_XML = `<node><interface name="org.gnome.Shell.Extensions.MaterialSyst
 export default class MaterialSystemActionsExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
+        this._dynamicActionsGeneration = 0;
+        this._dynamicActionsDisabled = false;
         // Warm optional logind discovery at idle, then refresh before the
         // cache TTL expires. Keep the last successful result on refresh errors.
         this._dynamicActionsWarmupId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
@@ -57,6 +59,8 @@ export default class MaterialSystemActionsExtension extends Extension {
     }
 
     disable() {
+        this._dynamicActionsDisabled = true;
+        this._dynamicActionsGeneration++;
         if (this._dynamicActionsWarmupId) {
             GLib.source_remove(this._dynamicActionsWarmupId);
             this._dynamicActionsWarmupId = 0;
@@ -83,15 +87,24 @@ export default class MaterialSystemActionsExtension extends Extension {
     }
 
     _refreshDynamicActions() {
-        try {
-            const actions = discoverDynamicActions(this._settings, getCachedDynamicActions());
-            if (!actions || !Array.isArray(actions.session) || !Array.isArray(actions.power)) {
-                throw new Error('Dynamic action discovery returned an invalid result.');
-            }
-            setCachedDynamicActions(actions);
-        } catch (error) {
-            log('material-system-actions: dynamic action refresh failed: ' + error.message);
-        }
+        if (this._dynamicActionsDisabled || !this._settings) return;
+        const generation = ++this._dynamicActionsGeneration;
+        const settings = this._settings;
+        const previous = getCachedDynamicActions();
+        Promise.resolve()
+            .then(() => discoverDynamicActions(settings, previous))
+            .then(actions => {
+                // A slower earlier refresh must never replace a newer snapshot.
+                if (this._dynamicActionsDisabled || generation !== this._dynamicActionsGeneration) return;
+                if (!actions || !Array.isArray(actions.session) || !Array.isArray(actions.power)) {
+                    throw new Error('Dynamic action discovery returned an invalid result.');
+                }
+                setCachedDynamicActions(actions);
+            })
+            .catch(error => {
+                if (!this._dynamicActionsDisabled && generation === this._dynamicActionsGeneration)
+                    log('material-system-actions: dynamic action refresh failed: ' + error.message);
+            });
     }
 
     _getStatus() {
