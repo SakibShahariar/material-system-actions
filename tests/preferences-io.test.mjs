@@ -53,4 +53,7 @@ test('import validates commands without executing them', () => {
     assert.match(prefs, /set_string\('custom-actions', values\['custom-actions'\]\)/);
     assert.match(prefs, /title: 'Preferences JSON'/);
     assert.match(prefs, /'Validate and import'/);
+    assert.match(prefs, /settings\.delay\(\)/);
+    assert.match(prefs, /settings\.apply\(\)/);
+    assert.match(prefs, /settings\.revert\(\)/);
 });
