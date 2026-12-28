@@ -25,7 +25,7 @@
     border: 1px solid var(--outline_variant, #44464f);
 }
 
-.sa-panel { border-radius: 20px; padding: 20px; }
+.sa-panel { border-radius: 20px; padding: 20px; overflow: hidden; }
 
 .sa-empty-state {
     spacing: 10px;
