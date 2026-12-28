@@ -169,7 +169,8 @@ test('action execution failures use safe action-label notifications and one proc
     const base = source('../lib/layouts/base.js');
     const actions = source('../lib/actions.js');
     const process = source('../lib/process.js');
-    assert.ok(base.includes('completion = spawnCommand(cmd, actionLabel, auditCustomAction, actionId)'));
+    assert.ok(base.includes('const trackedActionId = auditCustomAction ? actionId : null'));
+    assert.ok(base.includes('completion = spawnCommand(cmd, actionLabel, auditCustomAction, trackedActionId)'));
     assert.ok(base.includes('this._notifyActionFailure(actionLabel, error)'));
     assert.ok(base.includes('Main.notify(notice.title, notice.message)'));
     assert.ok(base.includes("_run(action.cmd, action.label, action.id.startsWith('custom-'), action.id)"));
