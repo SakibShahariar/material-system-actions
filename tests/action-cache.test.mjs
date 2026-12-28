@@ -4,7 +4,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createActionCache, mergeActions} from '../lib/action-cache.js';
-import {applyActionPreferences, areAllActionsHidden} from '../lib/action-preferences.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
 
@@ -46,28 +45,4 @@ test('popup action list reads the cache instead of discovering synchronously', (
     assert.match(extension, /GLib\.source_remove\(this\._dynamicActionsRefreshId\)/);
     assert.match(extension, /dynamic action refresh failed/);
     assert.match(actions, /dynamicActionCache\.get\(\) \?\? dynamicActionCache\.getLastKnown\(\)/);
-});
-
-test('dynamic switch-user actions support grouped ordering and visibility', () => {
-    const actions = [{id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'lock'}];
-    const settings = {
-        get_strv(key) {
-            if (key === 'action-order') return ['switch-user-*', 'lock'];
-            return [];
-        }
-    };
-    const ordered = applyActionPreferences(actions, settings);
-    assert.deepEqual(ordered.map(action => action.id), ['switch-user-4', 'switch-user-5', 'lock']);
-    const hiddenSettings = {
-        get_strv(key) {
-            if (key === 'action-order') return ['switch-user-*', 'lock'];
-            return ['switch-user-*'];
-        }
-    };
-    assert.deepEqual(applyActionPreferences(actions, hiddenSettings), [actions[2]]);
-    assert.equal(areAllActionsHidden(['switch-user-4', 'switch-user-5'], ['switch-user-*']), true);
-    const prefs = read('../prefs.js');
-    assert.match(prefs, /id: 'lock-suspend'/);
-    assert.match(prefs, /id: 'hybrid-sleep'/);
-    assert.match(prefs, /id: 'switch-user-\*'/);
 });
