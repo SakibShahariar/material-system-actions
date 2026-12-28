@@ -45,4 +45,11 @@ test('popup action list reads the cache instead of discovering synchronously', (
     assert.match(extension, /GLib\.source_remove\(this\._dynamicActionsRefreshId\)/);
     assert.match(extension, /dynamic action refresh failed/);
     assert.match(actions, /dynamicActionCache\.get\(\) \?\? dynamicActionCache\.getLastKnown\(\)/);
+    const preferences = read('../lib/action-preferences.js');
+    assert.match(preferences, /id\.endsWith\('\*'\)/);
+    assert.match(preferences, /actionId\.startsWith\(pattern\.slice\(0, -1\)\)/);
+    const prefs = read('../prefs.js');
+    assert.match(prefs, /id: 'lock-suspend'/);
+    assert.match(prefs, /id: 'hybrid-sleep'/);
+    assert.match(prefs, /id: 'switch-user-\*'/);
 });
