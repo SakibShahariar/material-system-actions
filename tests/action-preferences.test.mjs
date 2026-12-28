@@ -246,28 +246,11 @@ test('canonical built-in IDs match the actions exposed by getActions', () => {
 });
 
 test('groups dynamic switch-user actions for ordering and visibility', () => {
-    const discovered = [
-        {id: 'lock'},
-        {id: 'switch-user-4'},
-        {id: 'switch-user-5'},
-        {id: 'shutdown'}
-    ];
+    const discovered = [{id: 'lock'}, {id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'shutdown'}];
     const grouped = makeSettings(['shutdown', 'switch-user-*', 'lock']);
-    assert.deepEqual(
-        applyActionPreferences(discovered, grouped).map(action => action.id),
-        ['shutdown', 'switch-user-4', 'switch-user-5', 'lock']
-    );
-    assert.deepEqual(
-        applyActionPreferences(
-            discovered,
-            makeSettings(['switch-user-*', 'lock', 'shutdown'], ['switch-user-*'])
-        ).map(action => action.id),
-        ['lock', 'shutdown']
-    );
-    assert.equal(
-        areAllActionsHidden(['switch-user-4', 'lock'], ['switch-user-*', 'lock']),
-        true
-    );
+    assert.deepEqual(applyActionPreferences(discovered, grouped).map(action => action.id), ['shutdown', 'switch-user-4', 'switch-user-5', 'lock']);
+    assert.deepEqual(applyActionPreferences(discovered, makeSettings(['switch-user-*', 'lock', 'shutdown'], ['switch-user-*'])).map(action => action.id), ['lock', 'shutdown']);
+    assert.equal(areAllActionsHidden(['switch-user-4', 'lock'], ['switch-user-*', 'lock']), true);
 });
 
 test('Preferences exposes every built-in action and a grouped dynamic session row', () => {
