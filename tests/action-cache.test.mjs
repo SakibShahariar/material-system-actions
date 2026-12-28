@@ -38,7 +38,7 @@ test('popup action list reads the cache instead of discovering synchronously', (
     assert.match(body, /getCachedDynamicActions\(\)/);
     assert.doesNotMatch(body, /getSwitchUserActions\(|canHibernate\(|canHybridSleep\(/);
     const extension = read('../extension.js');
-    assert.match(extension, /discoverDynamicActions\(this\._settings\)/);
+    assert.match(extension, /discoverDynamicActions\(this\._settings, getCachedDynamicActions\(\)\)/);
     assert.match(extension, /GLib\.idle_add/);
     assert.match(extension, /GLib\.timeout_add_seconds\(GLib\.PRIORITY_DEFAULT, 45/);
     assert.match(extension, /_dynamicActionsRefreshId/);
