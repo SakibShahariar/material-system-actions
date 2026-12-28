@@ -32,6 +32,7 @@ export default class MaterialSystemActionsExtension extends Extension {
             this._refreshDynamicActions();
             return GLib.SOURCE_CONTINUE;
         });
+        this._dynamicActionsSettingsSignalId = this._settings.connect('changed::confirm-switch-user', () => this._refreshDynamicActions());
         this._dialog = null;
         this._dbusObject = null;
         this._dbusOwnerId = Gio.bus_own_name(
@@ -63,6 +64,10 @@ export default class MaterialSystemActionsExtension extends Extension {
         if (this._dynamicActionsRefreshId) {
             GLib.source_remove(this._dynamicActionsRefreshId);
             this._dynamicActionsRefreshId = 0;
+        }
+        if (this._dynamicActionsSettingsSignalId) {
+            this._settings.disconnect(this._dynamicActionsSettingsSignalId);
+            this._dynamicActionsSettingsSignalId = 0;
         }
         Main.wm.removeKeybinding('toggle-system-actions');
         this._close();
