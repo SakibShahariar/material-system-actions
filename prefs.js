@@ -809,10 +809,19 @@ export default class MaterialSystemActionsPreferences extends ExtensionPreferenc
                 const values = parsePreferencesImport(text);
                 // Validate the command definitions without ever running them.
                 parseCustomActions(values['custom-actions'] ?? '[]');
-                if (values.style !== undefined) settings.set_string('style', values.style);
-                if (values['action-order'] !== undefined) settings.set_strv('action-order', values['action-order']);
-                if (values['hidden-actions'] !== undefined) settings.set_strv('hidden-actions', values['hidden-actions']);
-                if (values['custom-actions'] !== undefined) settings.set_string('custom-actions', values['custom-actions']);
+                // Delay writes so a failed setter cannot leave a partially
+                // imported preference snapshot behind.
+                settings.delay();
+                try {
+                    if (values.style !== undefined && !settings.set_string('style', values.style)) throw new Error('Could not update the layout preference.');
+                    if (values['action-order'] !== undefined && !settings.set_strv('action-order', values['action-order'])) throw new Error('Could not update action order.');
+                    if (values['hidden-actions'] !== undefined && !settings.set_strv('hidden-actions', values['hidden-actions'])) throw new Error('Could not update hidden actions.');
+                    if (values['custom-actions'] !== undefined && !settings.set_string('custom-actions', values['custom-actions'])) throw new Error('Could not update custom actions.');
+                    settings.apply();
+                } catch (error) {
+                    settings.revert();
+                    throw error;
+                }
                 refreshAfterReset();
             });
         });
