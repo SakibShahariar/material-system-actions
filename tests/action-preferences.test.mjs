@@ -52,6 +52,15 @@ test('hiding every configured action produces an empty list', () => {
     );
 });
 
+test('groups dynamic switch-user actions for ordering and visibility', () => {
+    const dynamic = [{id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'lock'}];
+    const ordered = applyActionPreferences(dynamic, makeSettings(['switch-user-*', 'lock']));
+    assert.deepEqual(ordered.map(action => action.id), ['switch-user-4', 'switch-user-5', 'lock']);
+    const hidden = applyActionPreferences(dynamic, makeSettings(['switch-user-*', 'lock'], ['switch-user-*']));
+    assert.deepEqual(hidden.map(action => action.id), ['lock']);
+    assert.equal(areAllActionsHidden(['switch-user-4', 'switch-user-5'], ['switch-user-*']), true);
+});
+
 import {parseCustomActions} from '../lib/custom-actions.js';
 
 test('parses custom commands and defaults confirmation to enabled', () => {
