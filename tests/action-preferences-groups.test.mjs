@@ -12,12 +12,7 @@ const makeSettings = (order, hidden = []) => ({
 });
 
 test('dynamic switch-user actions share one order group', () => {
-    const actions = [
-        {id: 'lock'},
-        {id: 'switch-user-4'},
-        {id: 'switch-user-5'},
-        {id: 'shutdown'}
-    ];
+    const actions = [{id: 'lock'}, {id: 'switch-user-4'}, {id: 'switch-user-5'}, {id: 'shutdown'}];
     const settings = makeSettings(['shutdown', 'switch-user-*', 'lock']);
     const ordered = applyActionPreferences(actions, settings);
     assert.deepEqual(ordered.map(action => action.id), ['shutdown', 'switch-user-4', 'switch-user-5', 'lock']);
