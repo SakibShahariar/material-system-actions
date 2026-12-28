@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {callDBusAsync} from '../lib/async-dbus.js';
+import {callDBusAsync, mapWithConcurrency} from '../lib/async-dbus.js';
 
 function fakeConnection({reply = 'ok', error = null, defer = false} = {}) {
     const calls = [];
@@ -57,4 +57,23 @@ test('source keeps logind discovery and inhibitor checks asynchronous and bounde
     assert.match(base, /async _querySleepInhibitors/);
     assert.match(extension, /generation !== this\._dynamicActionsGeneration/);
     assert.match(extension, /this\._dynamicActionsDisabled/);
+});
+
+test('maps many sessions without exceeding the configured concurrency', async () => {
+    const sessions = Array.from({length: 37}, (_, index) => index);
+    let active = 0;
+    let maximum = 0;
+    const results = await mapWithConcurrency(sessions, 4, async session => {
+        active++;
+        maximum = Math.max(maximum, active);
+        await new Promise(resolve => setImmediate(resolve));
+        active--;
+        return session * 2;
+    });
+    assert.equal(maximum, 4);
+    assert.deepEqual(results, sessions.map(session => session * 2));
+});
+
+test('rejects invalid concurrency limits', async () => {
+    await assert.rejects(mapWithConcurrency([1], 0, async value => value), RangeError);
 });
