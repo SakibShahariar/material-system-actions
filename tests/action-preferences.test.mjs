@@ -238,6 +238,9 @@ test('Preferences imports every action-preference helper it calls', () => {
     const prefs = readFileSync(new URL('../prefs.js', import.meta.url), 'utf8');
     assert.match(prefs, /import \{\s*areAllActionsHidden\s*,\s*normalizeActionOrder\s*\} from '\.\/lib\/action-preferences\.js';/);
     assert.match(prefs, /areAllActionsHidden\(order, hidden\)/);
+    assert.match(prefs, /id: 'lock-suspend'/);
+    assert.match(prefs, /id: 'hybrid-sleep'/);
+    assert.match(prefs, /id: 'switch-user-\*'/);
 });
 
 test('Preferences tracks all-hidden warning visibility without comparing widget parents', () => {
