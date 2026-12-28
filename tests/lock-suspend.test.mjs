@@ -24,7 +24,7 @@ test('Lock & Suspend checks inhibitors before locking and awaits lock completion
     assert.match(handler, /_runLockThenSuspend\(action\)/);
     assert.ok(handler.indexOf('_querySleepInhibitors') < handler.indexOf('_runLockThenSuspend'), 'inhibitors must be checked before locking');
 
-    const lockFlow = base.slice(base.indexOf('_runLockThenSuspend('), base.indexOf('_querySleepInhibitors()'));
+    const lockFlow = base.slice(base.indexOf('    _runLockThenSuspend('), base.indexOf('    _querySleepInhibitors()'));
     assert.match(lockFlow, /spawnCommand\(\['loginctl', 'lock-session'\], 'Lock'\)/);
     assert.match(lockFlow, /locking\.then\(/);
     assert.match(lockFlow, /if \(!locked\) return/);
